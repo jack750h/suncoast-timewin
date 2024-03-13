@@ -1,0 +1,80 @@
+﻿@model IEnumerable<Model.Employee>
+
+@{
+    ViewBag.Title = "View Employees";
+}
+<div class="card border-danger">
+    <div class="card-body">
+        @Html.ActionLink("Back", "Index", null, new { @class = "btn btn-danger" })
+        <h2>View Employees</h2>
+        <br />
+        <p>
+            @Html.ActionLink("Create New", "AddEmployee", null, new { @class = "btn btn-info" })
+        </p>
+        <div style="width:100%; height:50vh; overflow:scroll;">
+            <table class="table table-dark table-striped">
+                <tr>
+                    <th>
+                        @Html.DisplayNameFor(model => model.EmplNo)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.FullName)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.Category)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.RegularRate)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.OvertimeRate)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.SundayRate)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.DblOTRate)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.HolidayRate)
+                    </th>
+                    <th></th>
+                </tr>
+
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.EmplNo)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.FullName)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.Category)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.RegularRate)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.OvertimeRate)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.SundayRate)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.DblOTRate)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.HolidayRate)
+                        </td>
+                        <td>
+                            @Html.ActionLink("Edit", "EditEmployee", new { id=item.EmplNo }, new { @class = "btn btn-warning" })
+                        </td>
+                    </tr>
+                }
+
+            </table>
+        </div>
+    </div>
+</div>

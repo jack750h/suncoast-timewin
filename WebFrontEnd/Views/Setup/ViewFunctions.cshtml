@@ -1,0 +1,62 @@
+﻿@model IEnumerable<Model.Function>
+
+@{
+    ViewBag.Title = "View Functions";
+}
+<div class="card border-danger">
+    <div class="card-body">
+        @Html.ActionLink("Back", "Index", null, new { @class = "btn btn-danger" })
+        <h2>View Functions</h2>
+        <br />
+        <p>
+            @Html.ActionLink("Create New", "AddFunction", null, new { @class = "btn btn-info" })
+        </p>
+        <div style="height:50vh; overflow-y:scroll;">
+            <table class="table table-dark table-striped">
+                <tr>
+                    <th>
+                        @Html.DisplayNameFor(model => model.FunctionNo)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.Description)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.DepartmentNo)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.FKeyNo)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.LocationId)
+                    </th>
+                    <th></th>
+                </tr>
+
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.FunctionNo)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.Description)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.DepartmentNo)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.FKeyNo)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.LocationId)
+                        </td>
+                        <td>
+                            @Html.ActionLink("Edit", "EditFunction", new { id=item.FunctionNo }, new { @class = "btn btn-warning" })
+                        </td>
+                    </tr>
+                }
+
+            </table>
+        </div>
+    </div>
+</div>

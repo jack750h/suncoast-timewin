@@ -1,0 +1,49 @@
+﻿@model Model.PayRate
+
+@{
+    ViewBag.Title = "Edit Pay Rate";
+}
+
+<div class="card border-danger">
+    <div class="card-body">
+        @Html.ActionLink("Back", "ViewPayRates", "Setup", null, new { @class = "btn btn-danger" })
+        <h2>Edit Pay Rate</h2>
+        <br />
+        @using (Html.BeginForm())
+        {
+            @Html.AntiForgeryToken()
+
+            <div class="form-horizontal">
+                <div class="form-group">
+                    @Html.LabelFor(model => model.PayCode, htmlAttributes: new { @class = "control-label col-md-2" })
+                    <div class="col-md-10">
+                        @Html.EditorFor(model => model.PayCode, new { htmlAttributes = new { @class = "form-control" } })
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    @Html.LabelFor(model => model.Wage, htmlAttributes: new { @class = "control-label col-md-2" })
+                    <div class="col-md-10">
+                        @Html.EditorFor(model => model.Wage, new { htmlAttributes = new { @class = "form-control" } })
+                    </div>
+                </div>
+                <br />
+                @if((int)ViewBag.ErrorCount > 0)
+                {
+                    <ul class="text-danger">
+                        @foreach(string error in (List<string>)ViewBag.Errors)
+                        {
+                            <li>@error</li>
+                        }
+                    </ul>
+                }
+                <br />
+                <div class="form-group">
+                    <div class="col-md-offset-2 col-md-10">
+                        <input type="submit" value="Save" class="btn btn-success" />
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>

@@ -1,0 +1,22 @@
+﻿
+@{
+    ViewBag.Title = "Bonus Module";
+}
+<div class="card border-danger">
+    <div class="card-body">
+        @Html.ActionLink("Back", "Index", "Home", null, new { @class = "btn btn-danger" })
+        <h2>Bonus Module</h2>
+        <br />
+        <div class="card-group">
+            <div class="card border-danger text-center">
+                <div class="card-body">
+                    <i class="fa-solid fa-file-invoice fa-3x"></i>
+                    @Html.ActionLink("Go", "BonusByDate", "Bonus", null, new { @class = "stretched-link", @style = "background: transparent;border: none !important;font-size:0;" })
+                    <h5 class="card-title">Bonus Report</h5>
+                    <p class="card-text">Get Bonus report for a specific date and optionally a specific employee or specific function.</p>
+                </div>
+            </div>
+        </div>
+        <br />
+    </div>
+</div>

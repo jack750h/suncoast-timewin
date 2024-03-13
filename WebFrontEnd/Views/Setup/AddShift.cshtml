@@ -1,0 +1,276 @@
+﻿@model Model.Shift
+
+@{
+    ViewBag.Title = "Add Shift";
+}
+<div class="card border-danger">
+    <div class="card-body">
+        @Html.ActionLink("Back", "ViewShifts", "Setup", null, new { @class = "btn btn-danger" })
+        <h2>Add Shift</h2>
+        <br />
+        @using (Html.BeginForm())
+        {
+            @Html.AntiForgeryToken()
+            <br />
+            <div class="text-danger">
+                @ViewBag.Msg
+            </div>
+            <br />
+            <div class="form-horizontal">
+                <div class="form-group">
+                    @Html.LabelFor(model => model.ShiftNo, htmlAttributes: new { @class = "control-label col" })
+                    <div class="col">
+                        @Html.EditorFor(model => model.ShiftNo, new { htmlAttributes = new { @class = "form-control", disabled = "disabled" } })
+                    </div>
+                </div>
+                @Html.HiddenFor(model => model.ShiftNo)
+
+                <div class="form-group">
+                    @Html.LabelFor(model => model.Name, htmlAttributes: new { @class = "control-label col" })
+                    <div class="col">
+                        @Html.EditorFor(model => model.Name, new { htmlAttributes = new { @class = "form-control" } })
+                    </div>
+                </div>
+                <br />
+                <div class="container">
+                    <div class="row">
+                        <div class="col">
+                            <fieldset class="card border-danger p-3">
+                                <legend class="w-auto">Start of Shift:</legend>
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.OT_OUTSIDE_SHIFT_START, htmlAttributes: new { @class = "control-label col" })
+                                    <div class="col">
+                                        @Html.EditorFor(model => model.OT_OUTSIDE_SHIFT_START, new { htmlAttributes = new { @class = "form-control" } })
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.No_In_Before, htmlAttributes: new { @class = "control-label col" })
+                                    <div class="col">
+                                        @Html.EditorFor(model => model.No_In_Before, new { htmlAttributes = new { @class = "form-control", placeholder = "HH:MM:SS" } })
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.Rnd_DayIn_To, htmlAttributes: new { @class = "control-label col" })
+                                    <div class="col">
+                                        @Html.EditorFor(model => model.Rnd_DayIn_To, new { htmlAttributes = new { @class = "form-control", placeholder = "HH:MM:SS" } })
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.Rnd_DayIn_Rule, htmlAttributes: new { @class = "control-label col" })
+                                    <div class="col">
+                                        @Html.DropDownList("Rnd_DayIn_Rule", new SelectList(ViewBag.RoundRules, "ID", "Name"), new { @class = "form-control" })
+                                    </div>
+                                </div>
+                            </fieldset>
+                        </div>
+                        <div class="col">
+                            <fieldset class="card border-danger p-3">
+                                <legend class="w-auto">End of Shift:</legend>
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.OT_OUTSIDE_SHIFT_END, htmlAttributes: new { @class = "control-label col" })
+                                    <div class="col">
+                                        @Html.EditorFor(model => model.OT_OUTSIDE_SHIFT_END, new { htmlAttributes = new { @class = "form-control" } })
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.No_Out_After, htmlAttributes: new { @class = "control-label col" })
+                                    <div class="col">
+                                        @Html.EditorFor(model => model.No_Out_After, new { htmlAttributes = new { @class = "form-control", placeholder = "HH:MM:SS" } })
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.Rnd_DayOut_To, htmlAttributes: new { @class = "control-label col" })
+                                    <div class="col">
+                                        @Html.EditorFor(model => model.Rnd_DayOut_To, new { htmlAttributes = new { @class = "form-control", placeholder = "HH:MM:SS" } })
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.Rnd_DayOut_Rule, htmlAttributes: new { @class = "control-label col" })
+                                    <div class="col">
+                                        @Html.DropDownList("Rnd_DayOut_Rule", new SelectList(ViewBag.RoundRules, "ID", "Name"), new { @class = "form-control" })
+                                    </div>
+                                </div>
+                            </fieldset>
+                        </div>
+                    </div>
+                    <br />
+                    <div class="row">
+                        <div class="col">
+                            <fieldset class="card border-danger p-3">
+                                <legend class="w-auto">Break For Lunch:</legend>
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.OT_INSIDE_LUNCH_START, htmlAttributes: new { @class = "control-label col" })
+                                    <div class="col">
+                                        @Html.EditorFor(model => model.OT_INSIDE_LUNCH_START, new { htmlAttributes = new { @class = "form-control" } })
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.Lunch_Start, htmlAttributes: new { @class = "control-label col" })
+                                    <div class="col">
+                                        @Html.EditorFor(model => model.Lunch_Start, new { htmlAttributes = new { @class = "form-control", placeholder = "HH:MM:SS" } })
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.Out_To_Lunch, htmlAttributes: new { @class = "control-label col" })
+                                    <div class="col">
+                                        @Html.EditorFor(model => model.Out_To_Lunch, new { htmlAttributes = new { @class = "form-control", placeholder = "HH:MM:SS" } })
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.Rnd_LunchOut_Rule, htmlAttributes: new { @class = "control-label col" })
+                                    <div class="col">
+                                        @Html.DropDownList("Rnd_LunchOut_Rule", new SelectList(ViewBag.RoundRules, "ID", "Name"), new { @class = "form-control" })
+                                    </div>
+                                </div>
+                            </fieldset>
+                        </div>
+                        <div class="col">
+                            <fieldset class="card border-danger p-3">
+                                <legend class="w-auto">Return From Lunch:</legend>
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.OT_INSIDE_LUNCH_END, htmlAttributes: new { @class = "control-label col" })
+                                    <div class="col">
+                                        @Html.EditorFor(model => model.OT_INSIDE_LUNCH_END, new { htmlAttributes = new { @class = "form-control" } })
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.Lunch_End, htmlAttributes: new { @class = "control-label col" })
+                                    <div class="col">
+                                        @Html.EditorFor(model => model.Lunch_End, new { htmlAttributes = new { @class = "form-control", placeholder = "HH:MM:SS" } })
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.In_From_Lunch, htmlAttributes: new { @class = "control-label col" })
+                                    <div class="col">
+                                        @Html.EditorFor(model => model.In_From_Lunch, new { htmlAttributes = new { @class = "form-control", placeholder = "HH:MM:SS" } })
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.Rnd_LunchIn_Rule, htmlAttributes: new { @class = "control-label col" })
+                                    <div class="col">
+                                        @Html.DropDownList("Rnd_LunchIn_Rule", new SelectList(ViewBag.RoundRules, "ID", "Name"), new { @class = "form-control" })
+                                    </div>
+                                </div>
+                            </fieldset>
+                        </div>
+                    </div>
+                    <br />
+                    <div class="row">
+                        <div class="col">
+                            <fieldset class="card border-danger p-3">
+                                <legend class="w-auto">Break For Supper:</legend>
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.Supper_Start, htmlAttributes: new { @class = "control-label col" })
+                                    <div class="col">
+                                        @Html.EditorFor(model => model.Supper_Start, new { htmlAttributes = new { @class = "form-control", placeholder = "HH:MM:SS" } })
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.Out_To_Supper, htmlAttributes: new { @class = "control-label col" })
+                                    <div class="col">
+                                        @Html.EditorFor(model => model.Out_To_Supper, new { htmlAttributes = new { @class = "form-control", placeholder = "HH:MM:SS" } })
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.Rnd_BreakOut_Rule, htmlAttributes: new { @class = "control-label col" })
+                                    <div class="col">
+                                        @Html.DropDownList("Rnd_BreakOut_Rule", new SelectList(ViewBag.RoundRules, "ID", "Name"), new { @class = "form-control" })
+                                    </div>
+                                </div>
+                            </fieldset>
+                        </div>
+                        <div class="col">
+                            <fieldset class="card border-danger p-3">
+                                <legend class="w-auto">Return From Supper:</legend>
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.Supper_End, htmlAttributes: new { @class = "control-label col" })
+                                    <div class="col">
+                                        @Html.EditorFor(model => model.Supper_End, new { htmlAttributes = new { @class = "form-control", placeholder = "HH:MM:SS" } })
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.In_From_Supper, htmlAttributes: new { @class = "control-label col" })
+                                    <div class="col">
+                                        @Html.EditorFor(model => model.In_From_Supper, new { htmlAttributes = new { @class = "form-control", placeholder = "HH:MM:SS" } })
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.Rnd_BreakIn_Rule, htmlAttributes: new { @class = "control-label col" })
+                                    <div class="col">
+                                        @Html.DropDownList("Rnd_BreakIn_Rule", new SelectList(ViewBag.RoundRules, "ID", "Name"), new { @class = "form-control" })
+                                    </div>
+                                </div>
+                            </fieldset>
+                        </div>
+                    </div>
+                </div>
+                <br />
+                <div class="form-group">
+                    @Html.LabelFor(model => model.OT_After, htmlAttributes: new { @class = "control-label col" })
+                    <div class="col">
+                        @Html.EditorFor(model => model.OT_After, new { htmlAttributes = new { @class = "form-control", placeholder = "HH:MM:SS" } })
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    @Html.LabelFor(model => model.Lunch_After, htmlAttributes: new { @class = "control-label col" })
+                    <div class="col">
+                        @Html.EditorFor(model => model.Lunch_After, new { htmlAttributes = new { @class = "form-control", placeholder = "HH:MM:SS" } })
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    @Html.LabelFor(model => model.DAYOUT_AFTER, htmlAttributes: new { @class = "control-label col" })
+                    <div class="col">
+                        @Html.EditorFor(model => model.DAYOUT_AFTER, new { htmlAttributes = new { @class = "form-control", placeholder = "HH:MM:SS" } })
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    @Html.LabelFor(model => model.ENDDAY_OUT, htmlAttributes: new { @class = "control-label col" })
+                    <div class="col">
+                        @Html.DropDownList("ENDDAY_OUT", new SelectList(ViewBag.YesNo), new { @class = "form-control" })
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    @Html.LabelFor(model => model.ENDWEEK_OUT, htmlAttributes: new { @class = "control-label col" })
+                    <div class="col">
+                        @Html.DropDownList("ENDWEEK_OUT", new SelectList(ViewBag.YesNo), new { @class = "form-control" })
+                    </div>
+                </div>
+
+                @*<div class="form-group">
+            @Html.LabelFor(model => model.Pay_Sunday_Bonus, htmlAttributes: new { @class = "control-label col" })
+            <div class="col">
+                @Html.EditorFor(model => model.Pay_Sunday_Bonus, new { htmlAttributes = new { @class = "form-control" } })
+            </div>
+        </div>*@
+
+                @*<div class="form-group">
+            @Html.LabelFor(model => model.Rate_Formula, htmlAttributes: new { @class = "control-label col" })
+            <div class="col">
+                @Html.EditorFor(model => model.Rate_Formula, new { htmlAttributes = new { @class = "form-control" } })
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.Premium, htmlAttributes: new { @class = "control-label col" })
+            <div class="col">
+                @Html.EditorFor(model => model.Premium, new { htmlAttributes = new { @class = "form-control" } })
+            </div>
+        </div>*@
+                <br />
+                <div class="text-danger">
+                    @ViewBag.Msg
+                </div>
+                <br />
+                <div class="form-group">
+                    <div class="col-md-offset-2 col">
+                        <input type="submit" value="Save" class="btn btn-success" />
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>

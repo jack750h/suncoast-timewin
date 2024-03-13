@@ -1,0 +1,128 @@
+﻿@model Model.Employee
+
+@{
+    ViewBag.Title = "Add Employee";
+}
+
+<div class="card border-danger">
+    <div class="card-body">
+        @Html.ActionLink("Back", "ViewEmployees", null, new { @class = "btn btn-danger" })
+        <h2>Add Employees</h2>
+        <br />
+        @using (Html.BeginForm())
+        {
+            @Html.AntiForgeryToken()
+
+            <div class="form-horizontal">
+                <div class="form-group">
+                    @Html.LabelFor(model => model.EmplNo, htmlAttributes: new { @class = "control-label col" })
+                    <div class="col">
+                        @Html.EditorFor(model => model.EmplNo, new { htmlAttributes = new { @class = "form-control mb-3", disabled = "disabled" } })
+                    </div>
+                </div>
+                @Html.HiddenFor(model => model.EmplNo)
+
+                <div class="form-group">
+                    @Html.LabelFor(model => model.First_Name, htmlAttributes: new { @class = "control-label col" })
+                    <div class="col">
+                        @Html.EditorFor(model => model.First_Name, new { htmlAttributes = new { @class = "form-control mb-3" } })
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    @Html.LabelFor(model => model.Last_Name, htmlAttributes: new { @class = "control-label col" })
+                    <div class="col">
+                        @Html.EditorFor(model => model.Last_Name, new { htmlAttributes = new { @class = "form-control mb-3" } })
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    @Html.LabelFor(model => model.PayrollNo, htmlAttributes: new { @class = "control-label" })&nbsp;<i class="fa-solid fa-circle-question" title="Internal payroll number, this is optional and can be left blank."></i>
+                    <div class="col">
+                        @Html.EditorFor(model => model.PayrollNo, new { htmlAttributes = new { @class = "form-control mb-3" } })
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    @Html.LabelFor(model => model.LocationNo, htmlAttributes: new { @class = "control-label col" })
+                    <div class="col">
+                        @Html.DropDownList("LocationNo", new SelectList(ViewBag.Locations, "LocationId", "LocationName"), new { @class = "form-control mb-3" })
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    @Html.LabelFor(model => model.RegShift, htmlAttributes: new { @class = "control-label col" })
+                    <div class="col">
+                        @Html.DropDownList("RegShift", new SelectList(ViewBag.Shifts, "ShiftNo", "Name"), new { @class = "form-control mb-3" })
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    @Html.LabelFor(model => model.FunctionNo, htmlAttributes: new { @class = "control-label col" })
+                    <div class="col">
+                        @Html.DropDownList("FunctionNo", new SelectList(ViewBag.Functions, "FunctionNo", "Description"), new { @class = "form-control mb-3" })
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    @Html.LabelFor(model => model.Category, htmlAttributes: new { @class = "control-label col" })
+                    <div class="col">
+                        @Html.DropDownList("Category", new SelectList(ViewBag.Categories), new { @class = "form-control mb-3" })
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    @Html.LabelFor(model => model.Supervisor, htmlAttributes: new { @class = "control-label col" })
+                    <div class="col">
+                        @Html.DropDownList("Supervisor", new SelectList(ViewBag.Supervisors, "EmplNo", "FullName"), new { @class = "form-control mb-3" })
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    @Html.LabelFor(model => model.RegularRate, htmlAttributes: new { @class = "control-label col" })
+                    <div class="col">
+                        @Html.DropDownList("RegularRate", new SelectList(ViewBag.PayRates, "Wage", "DisplayName"), new { @class = "form-control mb-3" })
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    @Html.LabelFor(model => model.OvertimeRate, htmlAttributes: new { @class = "control-label col" })
+                    <div class="col">
+                        @Html.DropDownList("OvertimeRate", new SelectList(ViewBag.PayRates, "Wage", "DisplayName"), new { @class = "form-control mb-3" })
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    @Html.LabelFor(model => model.SundayRate, htmlAttributes: new { @class = "control-label col" })
+                    <div class="col">
+                        @Html.DropDownList("SundayRate", new SelectList(ViewBag.PayRates, "Wage", "DisplayName"), new { @class = "form-control mb-3" })
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    @Html.LabelFor(model => model.DblOTRate, htmlAttributes: new { @class = "control-label col" })
+                    <div class="col">
+                        @Html.DropDownList("DblOTRate", new SelectList(ViewBag.PayRates, "Wage", "DisplayName"), new { @class = "form-control mb-3" })
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    @Html.LabelFor(model => model.HolidayRate, htmlAttributes: new { @class = "control-label col" })
+                    <div class="col">
+                        @Html.DropDownList("HolidayRate", new SelectList(ViewBag.PayRates, "Wage", "DisplayName"), new { @class = "form-control mb-3" })
+                    </div>
+                </div>
+                <br />
+                <div class="text-danger">
+                    @ViewBag.Msg
+                </div>
+                <br />
+                <div class="form-group">
+                    <div class="col-md-offset-2 col">
+                        <input type="submit" value="Save" class="btn btn-success" />
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>

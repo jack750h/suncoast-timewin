@@ -1,0 +1,54 @@
+﻿@model IEnumerable<Model.Department>
+
+@{
+    ViewBag.Title = "View Departments";
+}
+<div class="card border-danger">
+    <div class="card-body">
+        @Html.ActionLink("Back", "Index", null, new { @class = "btn btn-danger" })
+        <h2>View Departments</h2>
+        <br />
+        <p>
+            @Html.ActionLink("Create New", "AddDepartment", null, new { @class = "btn btn-info" })
+        </p>
+        <table class="table table-dark table-striped">
+            <tr>
+                <th>
+                    @Html.DisplayNameFor(model => model.DepartmentNo)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.Descript)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.Enabled)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.FKeyNo)
+                </th>
+                <th></th>
+            </tr>
+
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.DepartmentNo)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Descript)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Enabled)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.FKeyNo)
+                    </td>
+                    <td>
+                        @Html.ActionLink("Edit", "EditDepartment", new { id=item.DepartmentNo }, new { @class = "btn btn-warning" })
+                    </td>
+                </tr>
+            }
+
+        </table>
+    </div>
+</div>

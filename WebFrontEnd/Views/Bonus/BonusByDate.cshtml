@@ -1,0 +1,52 @@
+﻿
+@{
+    ViewBag.Title = "Bonus";
+}
+<div class="card border-danger">
+    <div class="card-body">
+        @Html.ActionLink("Back", "Index", null, new { @class = "btn btn-danger" })
+        <h2>Bonus</h2>
+        @using (Html.BeginForm())
+        {
+            <div class="form-horizontal">
+                <div class="form-group">
+                    Employee
+                    <div class="col">
+                        @Html.DropDownList("emplNo", new SelectList(ViewBag.Employees, "EmplNo", "FullName"), new { @class = "form-control" })
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    Date
+                    <div class="col">
+                        @Html.TextBox("date", null, new { @class = "form-control", @type = "date" })
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    Bonus Type
+                    <div class="col">
+                        @Html.DropDownList("bonusType", new SelectList(ViewBag.BonusTypes, "BonusTypeID", "BonusTypeName"), new { @class = "form-control" })
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    Function
+                    <div class="col">
+                        @Html.DropDownList("functionNo", new SelectList(ViewBag.Functions, "FunctionNo", "Description"), new { @class = "form-control" })
+                    </div>
+                </div>
+                <br />
+                <div class="text-danger">
+                    @ViewBag.Msg
+                </div>
+                <br />
+                <div class="form-group">
+                    <div class="col">
+                        <input type="submit" value="Go" class="btn btn-success" />
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>

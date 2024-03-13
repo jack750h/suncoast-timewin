@@ -1,0 +1,14 @@
+﻿@using ReportViewerForMvc;
+@{
+    ViewBag.Title = "Bonus Report";
+}
+<br />
+<div class="card border-danger border-danger">
+    <div class="card-body">
+        @Html.ActionLink("Back", "BonusByDate", "Bonus", null, new { @class = "btn btn-danger" })
+        <br />
+        <div class="text-center">
+            @Html.ReportViewer(ViewBag.Report as Microsoft.Reporting.WebForms.ReportViewer, new { @style = "height:60vh;width:100%;background-color:white;" })
+        </div>
+    </div>
+</div>

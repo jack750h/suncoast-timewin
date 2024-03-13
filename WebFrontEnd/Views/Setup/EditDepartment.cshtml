@@ -1,0 +1,56 @@
+﻿@model Model.Department
+
+@{
+    ViewBag.Title = "Edit Department";
+}
+<div class="card border-danger">
+    <div class="card-body">
+        @Html.ActionLink("Back", "ViewDepartments", "Setup", null, new { @class = "btn btn-danger" })
+        <h2>Edit Department</h2>
+        <br />
+        @using (Html.BeginForm())
+        {
+            @Html.AntiForgeryToken()
+
+            <div class="form-horizontal">
+                @Html.HiddenFor(model => model.DepartmentNo)
+                <div class="form-group">
+                    @Html.LabelFor(model => model.DepartmentNo, htmlAttributes: new { @class = "control-label col-md-2" })
+                    <div class="col-md-10">
+                        @Html.EditorFor(model => model.DepartmentNo, new { htmlAttributes = new { @class = "form-control", @disabled = "disabled" } })
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    @Html.LabelFor(model => model.Descript, htmlAttributes: new { @class = "control-label col-md-2" })
+                    <div class="col-md-10">
+                        @Html.EditorFor(model => model.Descript, new { htmlAttributes = new { @class = "form-control" } })
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    @Html.LabelFor(model => model.FKeyNo, htmlAttributes: new { @class = "control-label col-md-2" })
+                    <div class="col-md-10">
+                        @Html.EditorFor(model => model.FKeyNo, new { htmlAttributes = new { @class = "form-control" } })
+                    </div>
+                </div>
+                <br />
+                @if ((int)ViewBag.ErrorCount > 0)
+                {
+                    <ul class="text-danger">
+                        @foreach (string error in (List<string>)ViewBag.Errors)
+                        {
+                            <li>@error</li>
+                        }
+                    </ul>
+                }
+                <br />
+                <div class="form-group">
+                    <div class="col-md-offset-2 col-md-10">
+                        <input type="submit" value="Save" class="btn btn-success" />
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>

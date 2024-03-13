@@ -1,0 +1,107 @@
+﻿@{
+    ViewBag.Title = "Home";
+}
+<div class="card border-danger">
+    <div class="card-body">
+        <div class="card border-danger text-center">
+            <div class="card-body">
+                <p class="card-text">Welcome back, <strong><em>@ViewBag.Username</em></strong>! <i class="far fa-smile"></i></p>
+            </div>
+            <div class="card-footer border-dark text-muted">
+                @if (ViewBag.LastLoggedIn == null)
+                {
+                    <span>You have not previously logged in.</span>
+                }
+                else
+                {
+                    <span>Your last login was: <strong><em>@ViewBag.LastLoggedIn.ToString("MMMM dd, yyyy hh:mm tt")</em></strong></span>
+                }
+            </div>
+        </div>
+        <br />
+        @if ((int)Session["Access"] == 1)
+        {
+            <div class="card-group">
+                <div class="card border-danger text-center">
+                    <div class="card-body">
+                        <i class="fas fa-users fa-3x"></i>
+                        @Html.ActionLink("Go", "CreateAccount", "Attendance", null, new { @class = "stretched-link", @style = "background: transparent;border: none !important;font-size:0;" })
+                        <h5 class="card-title">Create New Account</h5>
+                        <p class="card-text">Create an account for employee's to become registered users.</p>
+                    </div>
+                </div>
+            </div>
+        }
+        <br />
+        <div class="card-group">
+            <div class="card border-danger text-center">
+                <div class="card-body">
+                    <i class="fas fa-clock fa-3x"></i>
+                    @Html.ActionLink("Go", "Index", "Attendance", null, new { @class = "stretched-link", @style = "background: transparent;border: none !important;font-size:0;" })
+                    <h5 class="card-title">Attendance Module</h5>
+                    <p class="card-text">View daily attendance, generate attendance reports, and edit employee attendance.</p>
+
+                </div>
+            </div>
+            <div class="card border-danger text-center">
+                <div class="card-body">
+                    <i class="fas fa-hard-hat fa-3x"></i>
+                    @Html.ActionLink("Go", "Index", "Labour", null, new { @class = "stretched-link", @style = "background: transparent;border: none !important;font-size:0;" })
+                    <h5 class="card-title">Labour Module</h5>
+                    <p class="card-text">Generate current and historical reports on employee's labour.</p>
+
+                </div>
+            </div>
+        </div>
+        <br />
+        <div class="card-group">
+            <div class="card border-danger text-center">
+                <div class="card-body">
+                    <i class="fa-solid fa-money-bill-trend-up fa-3x"></i>
+                    @Html.ActionLink("Go", "Index", "Bonus", null, new { @class = "stretched-link", @style = "background: transparent;border: none !important;font-size:0;" })
+                    <h5 class="card-title">Bonus Module</h5>
+                    <p class="card-text">View bonus reports.</p>
+
+                </div>
+            </div>
+        </div>
+        <br />
+        <div class="card-group">
+            <div class="card border-danger text-center">
+                <div class="card-body">
+                    <i class="fa-solid fa-file-invoice-dollar fa-3x"></i>
+                    @Html.ActionLink("Go", "Index", "Payroll", null, new { @class = "stretched-link", @style = "background: transparent;border: none !important;font-size:0;" })
+                    <h5 class="card-title">Payroll Module</h5>
+                    <p class="card-text">Generate current and historical reports on employee payroll.</p>
+                </div>
+            </div>
+            <div class="card border-danger text-center">
+                <div class="card-body">
+                    <i class="fa-solid fa-hand-holding-dollar fa-3x"></i>
+                    @Html.ActionLink("Go", "Index", "Costing", null, new { @class = "stretched-link", @style = "background: transparent;border: none !important;font-size:0;" })
+                    <h5 class="card-title">Costing Module</h5>
+                    <p class="card-text">Generate current and historical reports on department costing.</p>
+                </div>
+            </div>
+        </div>
+        <br />
+        <div class="card-group">
+            <div class="card border-danger text-center">
+                <div class="card-body">
+                    <i class="fas fa-tools fa-3x"></i>
+                    @Html.ActionLink("Go", "Index", "Setup", null, new { @class = "stretched-link", @style = "background: transparent;border: none !important;font-size:0;" })
+                    <h5 class="card-title">Setup Module</h5>
+                    <p class="card-text">Add and Edit Functions, Departments, Pay Rates, Employees and Supervisors.</p>
+                </div>
+            </div>
+            <div class="card border-danger text-center">
+                <div class="card-body">
+                    <i class="fas fa-barcode fa-3x"></i>
+                    @Html.ActionLink("Go", "Index", "Scan", null, new { @class = "stretched-link", @style = "background: transparent;border: none !important;font-size:0;" })
+                    <h5 class="card-title">Scan Module</h5>
+                    <p class="card-text">View, add, edit, and delete raw scans.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

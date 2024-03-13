@@ -1,0 +1,49 @@
+﻿@model Model.Card
+
+@{
+    ViewBag.Title = "Assign New Card";
+}
+<div class="card border-danger">
+    <div class="card-body">
+        @Html.ActionLink("Back", "ViewCards", "Setup", null, new { @class = "btn btn-danger" })
+        <h2>Assign New Card</h2>
+        <br />
+        @using (Html.BeginForm())
+        {
+            @Html.AntiForgeryToken()
+
+            <div class="form-horizontal">
+                <div class="form-group">
+                    @Html.Label("Card Number", htmlAttributes: new { @class = "control-label col-md-2" })
+                    <div class="col-md-10">
+                        @Html.EditorFor(model => model.CardNo, new { htmlAttributes = new { @class = "form-control" } })
+                    </div>
+                </div>
+                <br />
+                <div class="form-group">
+                    @Html.Label("Employee Number", htmlAttributes: new { @class = "control-label col-md-2" })
+                    <div class="col-md-10">
+                        @Html.DropDownList("EmplNo", new SelectList(ViewBag.Employees, "EmplNo", "FullName"), new { @class = "form-control" })
+                    </div>
+                </div>
+                <br />
+                <div class="form-group">
+                    @Html.Label("HID Card Location", htmlAttributes: new { @class = "control-label" })&nbsp;<i class="fa-solid fa-circle-question" title = "Also known as 'Facility' Used for HID Cards, this is optional and can be left blank."></i>
+                    <div class="col-md-10">
+                        @Html.TextBox("hidCardLocation", null, new { @class = "form-control" })
+                    </div>
+                </div>
+                <br />
+                <div class="text-danger">
+                    @ViewBag.Msg
+                </div>
+                <br />
+                <div class="form-group">
+                    <div class="col-md-offset-2 col-md-10">
+                        <input type="submit" value="Create" class="btn btn-success" />
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>

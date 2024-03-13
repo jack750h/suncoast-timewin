@@ -1,0 +1,44 @@
+﻿@model IEnumerable<Model.Shift>
+
+@{
+    ViewBag.Title = "View Shifts";
+}
+<div class="card border-danger">
+    <div class="card-body">
+        @Html.ActionLink("Back", "Index", "Setup", null, new { @class = "btn btn-danger" })
+        <h2>View Shifts</h2>
+        <br />
+        <p>
+            @Html.ActionLink("Create New", "AddShift", null, new { @class="btn btn-info" })
+        </p>
+        <div style="height:60vh; overflow-y:scroll;">
+            <table class="table table-dark table-striped">
+                <tr>
+                    <th>
+                        @Html.DisplayNameFor(model => model.ShiftNo)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.Name)
+                    </th>
+                    <th></th>
+                </tr>
+
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.ShiftNo)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.Name)
+                        </td>
+                        <td>
+                            @Html.ActionLink("Edit", "EditShift", new { shiftNo=item.ShiftNo }, new { @class="btn btn-warning" })
+                        </td>
+                    </tr>
+                }
+
+            </table>
+        </div>
+    </div>
+</div>

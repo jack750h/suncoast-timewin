@@ -1,0 +1,17 @@
+﻿
+@{
+    ViewBag.Title = "Add Supervisor";
+}
+<div class="card border-danger">
+    <div class="card-body">
+        @Html.ActionLink("Back", "Index", "Setup", null, new { @class = "btn btn-danger" })
+        <h2>Add Supervisor</h2>
+        <br />
+        @using (Html.BeginForm())
+        {
+            @Html.DropDownList("emplNo", new SelectList(ViewBag.Emps, "EmplNo", "DisplayName"), new { @class = "form-control" })
+            <br />
+            <input type="submit" value="Promote" class="btn btn-success" onclick="confirm('Are you sure you want to promote that employee?');" />
+        }
+    </div>
+</div>

@@ -1,0 +1,50 @@
+﻿@model IEnumerable<Model.PayRate>
+
+@{
+    ViewBag.Title = "View Pay Rates";
+}
+<div class="card border-danger">
+    <div class="card-body">
+        @Html.ActionLink("Back", "Index", null, new { @class = "btn btn-danger" })
+        <h2>View Pay Rates</h2>
+        <br />
+        <p>
+            @Html.ActionLink("Create New", "AddPayRate", null, new { @class = "btn btn-info" })
+        </p>
+        <div style="height:50vh; overflow-y:scroll;">
+            <table class="table table-dark table-striped">
+                <tr>
+                    <th>
+                        @Html.DisplayNameFor(model => model.PayCode)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.Wage)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.Enabled)
+                    </th>
+                    <th></th>
+                </tr>
+
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.PayCode)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.Wage)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.Enabled)
+                        </td>
+                        <td>
+                            @Html.ActionLink("Edit", "EditPayRate", new { id=item.PayCode.Trim() }, new { @class = "btn btn-warning" })
+                        </td>
+                    </tr>
+                }
+
+            </table>
+        </div>
+    </div>
+</div>
